@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Farben aus dem Shop (CSS --primary / --secondary / --light) -->
+    <!-- Farben aus dem Shop (CSS-Variablen primary, secondary, light) -->
     <color name="ld_primary">#0C72A7</color>
     <color name="ld_dark">#282828</color>
     <color name="ld_text">#454545</color>
