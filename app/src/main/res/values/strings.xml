@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lebensmitteldruck</string>
+    <string name="nav_home">Start</string>
+    <string name="nav_search">Suche</string>
+    <string name="nav_wishlist">Merkzettel</string>
+    <string name="nav_cart">Warenkorb</string>
+    <string name="nav_account">Konto</string>
+    <string name="search_hint">Artikel suchen …</string>
+    <string name="search_title">Suche</string>
+    <string name="search_go">Suchen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="offline_title">Keine Verbindung</string>
+    <string name="offline_text">Bitte prüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="upload_title">Bild hinzufügen</string>
+    <string name="upload_camera">Foto aufnehmen</string>
+    <string name="upload_gallery">Aus Galerie wählen</string>
+    <string name="upload_files">Datei auswählen</string>
+    <string name="download_started">Download gestartet</string>
+    <string name="no_app_for_link">Keine passende App gefunden</string>
+</resources>

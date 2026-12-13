@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Farben aus dem Shop (CSS --primary / --secondary / --light) -->
+    <color name="ld_primary">#0C72A7</color>
+    <color name="ld_dark">#282828</color>
+    <color name="ld_text">#454545</color>
+    <color name="ld_light">#EFF1F2</color>
+    <!-- Farben aus dem App-Icon -->
+    <color name="ld_orange">#FB8004</color>
+    <color name="ld_blue">#266DD9</color>
+    <color name="white">#FFFFFF</color>
+</resources>
