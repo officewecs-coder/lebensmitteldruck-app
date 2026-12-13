@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,6 +30,18 @@ jobs:
         with:
           name: lebensmitteldruck-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      # Test-APK als Vorab-Release bereitstellen (einfacher Download aufs Handy)
+      - name: Test-APK als Release veröffentlichen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk lebensmitteldruck-test-${{ github.run_number }}.apk
+          gh release create "test-${{ github.run_number }}" lebensmitteldruck-test-${{ github.run_number }}.apk \
+            --prerelease --target "${{ github.sha }}" \
+            --title "Test-Version ${{ github.run_number }}" \
+            --notes "Automatischer Test-Build (Debug-APK) von Commit ${{ github.sha }}. Nicht für den Play Store."
 
       # Signiertes App Bundle für den Play Store, sobald die Secrets hinterlegt sind
       - name: Release-Keystore bereitstellen
