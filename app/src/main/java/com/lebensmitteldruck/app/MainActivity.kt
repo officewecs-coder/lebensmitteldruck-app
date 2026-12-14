@@ -46,6 +46,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var bottomNav: BottomNavigationView
     private lateinit var offlineView: View
     private lateinit var popupContainer: FrameLayout
+    private lateinit var newsContainer: FrameLayout
+    private lateinit var news: NewsScreen
 
     private var popupWebView: WebView? = null
     private var mainFrameError = false
@@ -88,6 +90,9 @@ class MainActivity : AppCompatActivity() {
         bottomNav = findViewById(R.id.bottomNav)
         offlineView = findViewById(R.id.offlineView)
         popupContainer = findViewById(R.id.popupContainer)
+        newsContainer = findViewById(R.id.newsContainer)
+        news = NewsScreen(this, openUrl = { url -> hideNews(); webView.loadUrl(url) }, onUnreadChanged = ::setNewsBadge)
+        newsContainer.addView(news.view)
 
         applyWindowInsets()
         setupWebView(webView)
@@ -104,6 +109,8 @@ class MainActivity : AppCompatActivity() {
             mainFrameError = false
             webView.reload()
         }
+
+        news.checkForNew()
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState)
@@ -180,10 +187,11 @@ class MainActivity : AppCompatActivity() {
     private fun setupBottomNav() {
         bottomNav.setOnItemSelectedListener { item ->
             if (suppressNavSelection) return@setOnItemSelectedListener true
+            if (item.itemId != R.id.nav_news && item.itemId != R.id.nav_search) hideNews()
             when (item.itemId) {
                 R.id.nav_home -> webView.loadUrl(ShopConfig.HOME_URL)
                 R.id.nav_search -> { showSearchDialog(); return@setOnItemSelectedListener false }
-                R.id.nav_wishlist -> webView.loadUrl(ShopConfig.WISHLIST_URL)
+                R.id.nav_news -> showNews()
                 R.id.nav_cart -> webView.loadUrl(ShopConfig.CART_URL)
                 R.id.nav_account -> webView.loadUrl(ShopConfig.ACCOUNT_URL)
             }
@@ -193,6 +201,7 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_search -> showSearchDialog()
                 R.id.nav_home -> webView.loadUrl(ShopConfig.HOME_URL)
+                R.id.nav_news -> news.show()
                 else -> webView.reload()
             }
         }
@@ -205,6 +214,26 @@ class MainActivity : AppCompatActivity() {
         suppressNavSelection = true
         bottomNav.selectedItemId = target
         suppressNavSelection = false
+    }
+
+    private fun showNews() {
+        newsContainer.visibility = View.VISIBLE
+        news.show()
+    }
+
+    private fun hideNews() {
+        newsContainer.visibility = View.GONE
+    }
+
+    private fun setNewsBadge(unread: Boolean) {
+        if (unread) {
+            bottomNav.getOrCreateBadge(R.id.nav_news).apply {
+                backgroundColor = getColor(R.color.ld_orange)
+                isVisible = true
+            }
+        } else {
+            bottomNav.removeBadge(R.id.nav_news)
+        }
     }
 
     private fun showSearchDialog() {
@@ -234,6 +263,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun runSearch(term: String) {
         if (term.isBlank()) return
+        hideNews()
         webView.loadUrl(ShopConfig.searchUrl(term))
     }
 
@@ -244,6 +274,12 @@ class MainActivity : AppCompatActivity() {
                 when {
                     popup != null && popup.canGoBack() -> popup.goBack()
                     popup != null -> closePopup()
+                    newsContainer.visibility == View.VISIBLE -> {
+                        hideNews()
+                        suppressNavSelection = true
+                        bottomNav.selectedItemId = ShopConfig.tabForUrl(webView.url) ?: R.id.nav_home
+                        suppressNavSelection = false
+                    }
                     webView.canGoBack() -> webView.goBack()
                     else -> {
                         isEnabled = false

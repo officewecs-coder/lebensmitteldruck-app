@@ -32,6 +32,13 @@
             app:indicatorColor="@color/ld_orange"
             app:trackThickness="3dp" />
 
+        <!-- Reiter „Aktuell“ (wird im Code befüllt) -->
+        <FrameLayout
+            android:id="@+id/newsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
         <!-- Popup-Fenster, z. B. für PayPal -->
         <FrameLayout
             android:id="@+id/popupContainer"

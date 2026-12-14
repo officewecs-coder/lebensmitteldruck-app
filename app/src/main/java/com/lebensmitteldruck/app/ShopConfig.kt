@@ -10,6 +10,12 @@ object ShopConfig {
     const val CART_URL = "$BASE_URL/Warenkorb"
     const val WISHLIST_URL = "$BASE_URL/Wunschliste"
     const val ACCOUNT_URL = "$BASE_URL/jtl.php"
+    const val OFFERS_URL = "$BASE_URL/Sonderangebote"
+    const val NEW_PRODUCTS_URL = "$BASE_URL/Neu-im-Sortiment"
+    const val TOP_URL = "$BASE_URL/Top-Angebote"
+    const val NEWS_URL = "$BASE_URL/Neues-bei-Lebensmitteldruckcom"
+    const val NEWSLETTER_URL = "$BASE_URL/Newsletter"
+    const val RSS_URL = "$BASE_URL/rss.xml"
     const val USER_AGENT_SUFFIX = "LebensmitteldruckApp"
 
     fun searchUrl(term: String) = "$BASE_URL/?qs=" + Uri.encode(term.trim())
@@ -45,7 +51,6 @@ object ShopConfig {
             u.contains("qs=") || path.startsWith("/search") -> R.id.nav_search
             path.isEmpty() || path == "/index.php" -> R.id.nav_home
             path.contains("warenkorb") -> R.id.nav_cart
-            path.contains("wunschliste") -> R.id.nav_wishlist
             path.contains("jtl.php") || path.contains("anmeldung") || path.contains("konto") || path.contains("registrieren") -> R.id.nav_account
             else -> null
         }

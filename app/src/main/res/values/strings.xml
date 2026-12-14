@@ -4,6 +4,17 @@
     <string name="nav_home">Start</string>
     <string name="nav_search">Suche</string>
     <string name="nav_wishlist">Merkzettel</string>
+    <string name="nav_news">Aktuell</string>
+    <string name="news_title">Aktuelles &amp; Angebote</string>
+    <string name="news_latest">Neu im Shop</string>
+    <string name="news_offers">Sonderangebote</string>
+    <string name="news_new_products">Neu im Sortiment</string>
+    <string name="news_top">Top-Artikel</string>
+    <string name="news_shop_news">News</string>
+    <string name="news_newsletter_title">Newsletter abonnieren</string>
+    <string name="news_newsletter_text">Keine Aktion mehr verpassen: Angebote und Neuheiten per E-Mail.</string>
+    <string name="news_error">Aktuelles konnte nicht geladen werden. Zum Aktualisieren nach unten ziehen.</string>
+    <string name="news_empty">Gerade gibt es keine neuen Beiträge.</string>
     <string name="nav_cart">Warenkorb</string>
     <string name="nav_account">Konto</string>
     <string name="search_hint">Artikel suchen …</string>
